@@ -6,6 +6,37 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
+    :root {
+      --header-width: 90%;
+      --header-max-width: 1800px;
+      --header-pad-y: 1rem;
+      --header-pad-x: 2.4rem;
+      --header-radius: 300px;
+      --header-top-gap: 2rem;
+
+      --icon-size: 72px;
+      --icon-gap: 1.2rem;
+      --title-size: 3.6rem;
+
+      --content-gap: 6rem;
+      }
+    
+      @media (max-width: 600px) {
+      :root {
+        --header-width: 90%;
+        --header-max-width: 900px;
+        --header-pad-y: 0.5rem;
+        --header-pad-x: 0.8rem;
+        --header-radius: 999px;
+        --header-top-gap: 1.2rem;
+
+        --icon-size: 28px;
+        --icon-gap: 0.3rem;
+        --title-size: 1.1rem;
+
+        --content-gap: 4rem;
+      }
+    }
     body {
       background-color: rgb(48, 51, 64);
       color: white;
@@ -13,11 +44,12 @@
     }
     .top-header {
       background-color: rgb(83, 83, 92);
-      width: 90%;
-      max-width: 900px;
-      margin: 1.2rem auto 0 auto;
-      padding: 0.5rem 1.2rem;
-      border-radius: 600px;
+      width: var(--header-width);
+      max-width: var(--header-max-width);
+      margin: var(--header-top-gap) auto 0 auto;
+      padding: var(--header-radius);
+      border-radius: var(--header-radius);
+      box-sizeing: border-box;
       display: flex;
       align-items: center;
       position: relative;
@@ -30,19 +62,19 @@
     }
     .social-icons {
       display: flex;
-      gap: 0.6rem;
+      gap: var(--icon-gap);
     }
     .social-icons a:last-child {
-      margin-left: 0.6rem;
+      margin-left: var(--icon-gap);
     }
     .icon {
-      width: 36px;
-      height: 36px;
+      width: var(--icon-size);
+      height: var(--icon-size);
     }
     h1 {
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      font-size: var(--title-size);
       margin: 0;
       position: absolute;
       left: 50%;
@@ -50,7 +82,7 @@
     }
     .setup-content {
       max-width: 2000px;
-      margin: 4rem auto 0 auto;
+      margin: var(--content-gap) auto 0 auto;
       text-align: center;
     }
     .setup-content h2 {
@@ -131,12 +163,6 @@
       .game-card {
         width: 130px;
       }
-      .social-icons {
-        gap: 0.3rem;
-      }
-      .social-icons a:last-child {
-        margin-left: 0.3rem;
-      }
       .game-image {
         width: 130px;
         height: 231px;
@@ -146,17 +172,6 @@
       }
       .card-grid {
         gap: 1rem;
-      }
-      .icon {
-        width: 28px;
-        height: 28px;
-      }
-      h1 {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        font-size: 1.1rem;
-        margin: 0;
       }
       .series-content h2,
       .setup-content h2 {
