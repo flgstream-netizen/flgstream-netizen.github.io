@@ -13,6 +13,7 @@
       --header-pad-x: 1.2rem;
       --header-radius: 16px;
       --header-top-gap: 1rem;
+      --header-height: 66px;
 
       --icon-size: 72px;
       --icon-gap: 1.2rem;
@@ -29,6 +30,7 @@
         --header-pad-x: 0.8rem;
         --header-radius: 12px;
         --header-top-gap: 0.6rem;
+        --header-height: 22px;
 
         --icon-size: 28px;
         --icon-gap: 0.3rem;
@@ -53,6 +55,7 @@
       display: flex;
       align-items: center;
       position: relative;
+      min-height: var(--header-height);
     }
     .sub-header {
       color: black;
