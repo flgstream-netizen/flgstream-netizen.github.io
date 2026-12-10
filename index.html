@@ -131,7 +131,7 @@
       font-size: 1.5rem;
       line-height: 1.8;
       margin: 0;
-      padding-left: 1.3;
+      padding-left: 1.3rem;
     }
     .setup-box p {
       font-size: 1.5rem;
@@ -225,6 +225,11 @@
       .setup-box {
          width: 620px;
       }
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
     }
  </style>
 </head>
@@ -250,39 +255,8 @@
   <a href="#setupjaink" class="nav-link">Setupjaink</a>
  </nav>
 </div>
-<p class="sub-header">Sziasztok! Itt találhatjátok a setup és sorozataik összefoglalóit!</p>
-
-  <div class="setup-content">
-    <h2>Setup</h2>
-    <div class="setup-grid">
-      <div class="setup-box">
-        <h3>PC</h3>
-        <ul>
-          <li>Alaplap: MSI MPG B850 Edge TI</li>
-          <li>Videókártya: XFX Radeon RX 9070XT Quicksilver White</li>
-          <li>Processzor: Ryzen 7 9800X3D</li>
-          <li>Processzor hűtő: ID-Cooling FX360 Pro White</li>
-          <li>Memória: G.Skill Trident Z5 32GB (2x16) 6000MHz</li>
-          <li>Háttértárak: Kingston NV3 NVMe 1TB, 2TB, Kingston sata SSD 1TB</li>
-          <li>Tápegység: Seasonic Focus GX-850 80+ Gold</li>
-          <li>Gépház: Deepcool CG530 4F</li>
-        </ul>
-      </div>
-      <div class="setup-box">
-        <h3>Perifériák</h3>
-        <ul>
-          <li>Fő Monitor: MSI PRO MP273QW E2</li>
-          <li>Másodlagos Monitor: Samsung SyncMaster BX2431</li>
-          <li>Billentyűzet: Logitech G213</li>
-          <li>Egér: Logitech G502 Hero</li>
-          <li>Egérpad: Topography Mousepad 80x30cm</li>
-          <li>Fejhalgató: Steelseries Arctic Nova 5</li>
-          <li>Mikrofon: Maono PD200X</li>
-          <li>Kontroller: Xbox One Kontroller</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+<section id="fooldal" class="page active">
+  <p class="sub-header">Sziasztok! Itt találhatjátok a setup és sorozataik összefoglalóit!</p>
 
   <div class="series-content">
     <h2>Sorozataink</h2>
@@ -349,5 +323,59 @@
       </div>
     </div>
   </div>
+</section>
+
+<section id="setupjaink" class="page">
+  <div class="setup-content">
+    <h2>Setup</h2>
+    <div class="setup-grid">
+      <div class="setup-box">
+        <h3>PC</h3>
+        <ul>
+          <li>Alaplap: MSI MPG B850 Edge TI</li>
+          <li>Videókártya: XFX Radeon RX 9070XT Quicksilver White</li>
+          <li>Processzor: Ryzen 7 9800X3D</li>
+          <li>Processzor hűtő: ID-Cooling FX360 Pro White</li>
+          <li>Memória: G.Skill Trident Z5 32GB (2x16) 6000MHz</li>
+          <li>Háttértárak: Kingston NV3 NVMe 1TB, 2TB, Kingston sata SSD 1TB</li>
+          <li>Tápegység: Seasonic Focus GX-850 80+ Gold</li>
+          <li>Gépház: Deepcool CG530 4F</li>
+        </ul>
+      </div>
+      <div class="setup-box">
+        <h3>Perifériák</h3>
+        <ul>
+          <li>Fő Monitor: MSI PRO MP273QW E2</li>
+          <li>Másodlagos Monitor: Samsung SyncMaster BX2431</li>
+          <li>Billentyűzet: Logitech G213</li>
+          <li>Egér: Logitech G502 Hero</li>
+          <li>Egérpad: Topography Mousepad 80x30cm</li>
+          <li>Fejhalgató: Steelseries Arctic Nova 5</li>
+          <li>Mikrofon: Maono PD200X</li>
+          <li>Kontroller: Xbox One Kontroller</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function showPage() {
+    const wanted = location.hash.slice(1);
+    const target = document.getElementById(wanted);
+    const id = target && target.classList.contains('page') ? wanted : 'fooldal';
+
+    document.querySelectorAll('.page').forEach(page => {
+      page.classList.toggle('active', page.id === id);
+    });
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('hashchange', showPage);
+  showPage();
+</script>
 </body>
 </html>
