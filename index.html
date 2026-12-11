@@ -33,7 +33,6 @@
         --header-top-gap: 0.6rem;
         --header-height: 30px;
 
-        --icon-size: 28px;
         --icon-gap: 0.3rem;
         --title-size: 1.0rem;
         --nav-size: 0.7rem;
@@ -86,14 +85,17 @@
     }
     .social-icons {
       display: flex;
+      align-items: center;
       gap: var(--icon-gap);
+      margin-left: auto;
     }
-    .social-icons a:last-child {
-      margin-left: var(--icon-gap);
+    .social-icons a: {
+      display: flex;
     }
     .icon {
-      width: var(--icon-size);
-      height: var(--icon-size);
+      height: calc(var(--header-height) - 2 * var(--header-pad-y));
+      width: auto;
+      display: block;
     }
     h1 {
       font-family: 'Montserrat', sans-serif;
@@ -238,19 +240,7 @@
 </head>
 <body>
 <div class="top-header">
-  <!--
-  <div class="social-icons">
-    <a href="https://www.youtube.com/@flgclovergaming" target="_blank">
-      <img src="images/youtube.png" class="icon">
-    </a>
-    <a href="https://discord.gg/99cxRamAmB" target="_blank">
-      <img src="images/discord.png" class="icon">
-    </a>
-    <a href="https://www.tiktok.com/@flgclover" target="_blank">
-      <img src="images/tiktok.png" class="icon">
-    </a>
-  </div>
-  -->
+  
   <h1>SideQuest</h1>
   <div class="header-divider"></div>
   <nav class="main-nav">
@@ -259,6 +249,17 @@
   <a href="#tartalomtar" class="nav-link">Tartalomtár</a>
   <a href="#menetrend" class="nav-link">Menetrend</a>
  </nav>
+  <div class="social-icons">
+    <a href="https://www.youtube.com/@flgclovergaming" target="_blank">
+      <img src="images/youtube2.png" class="icon">
+    </a>
+    <a href="https://discord.gg/99cxRamAmB" target="_blank">
+      <img src="images/discord2.png" class="icon">
+    </a>
+    <a href="https://www.tiktok.com/@flgclover" target="_blank">
+      <img src="images/tiktok2.png" class="icon">
+    </a>
+  </div>
 </div>
 <section id="fooldal" class="page active">
   <p class="sub-header">Sziasztok! Itt találhatjátok a setup és sorozataik összefoglalóit!</p>
