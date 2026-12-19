@@ -7,36 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     :root {
-      --header-width: clamp(600px, 75%, 1100px);
-      --header-max-width: 1800px;
-      --header-pad-y: 0.5rem;
-      --header-pad-x: 1.2rem;
-      --header-radius: 16px;
-      --header-top-gap: 1rem;
-      --header-height: 66px;
-
-      --icon-size: 72px;
-      --icon-gap: 1.2rem;
-      --title-size: 2.4rem;
-      --nav-size: 1.4rem;
-
       --content-gap: 6rem;
       }
     
       @media (max-width: 600px) {
       :root {
-        --header-width: 90%;
-        --header-max-width: 900px;
-        --header-pad-y: 0.5rem;
-        --header-pad-x: 0.8rem;
-        --header-radius: 11px;
-        --header-top-gap: 0.6rem;
-        --header-height: 30px;
-
-        --icon-gap: 0.3rem;
-        --title-size: 1.0rem;
-        --nav-size: 0.7rem;
-
         --content-gap: 4rem;
       }
     }
@@ -45,63 +20,27 @@
       color: white;
       font-family: Calibri, sans-serif;
     }
-    .main-nav {
+    .top-header {
+      font-size: clamp(5px, 1.1vw, 16px);
+      background-color: rgb(55, 55, 55);
+      width: clamp(300px, 75%, 1100px);
+      margin: 1em auto 0 auto;
+      padding: 0.5em 1.2em;
+      border-radius: 1em;
+      box-sizing: border-box;
       display: flex;
       align-items: center;
-      gap: 1.5rem;
-      margin-left: 1.2rem;
-      min-width: 0;
-    }
-    .nav-link {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: var(--nav-size);
-      color: rgba(255, 255, 255, 0.6);
-      text-decoration: none;
-      white-space: nowrap;
+      min-height: 4.1em;
     }
     .nav-link:hover,
     .nav-link.active {
       color: white;
-    }
-    .top-header {
-      background-color: rgb(55, 55, 55);
-      width: var(--header-width);
-      max-width: var(--header-max-width);
-      margin: var(--header-top-gap) auto 0 auto;
-      padding: var(--header-pad-y) var(--header-pad-x);
-      border-radius: var(--header-radius);
-      box-sizing: border-box;
-      display: flex;
-      align-items: center;
-      position: relative;
-      min-height: var(--header-height);
     }
     .sub-header {
       color: black;
       text-align: center;
       font-size: 1.6rem;
       margin: 0.4rem 0 0 0;
-    }
-    .social-icons {
-      display: flex;
-      align-items: center;
-      gap: var(--icon-gap);
-      margin-left: auto;
-    }
-    .social-icons a: {
-      display: flex;
-    }
-    .icon {
-      height: calc(var(--header-height) - 2 * var(--header-pad-y));
-      width: auto;
-      display: block;
-    }
-    h1 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: var(--title-size);
-      margin: 0;
     }
     .setup-content {
       max-width: 2000px;
@@ -162,15 +101,57 @@
       min-width: 0;
       flex-shrink: 0;
     }
+    @media (max-width: 700px) {
+    .top-header {
+      width: 96%;
+      font-size: 1.4vw;
+      }
+    }
+    .top-header h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 2.4em;
+      margin: 0;
+    }
     .header-divider {
       width: 1px;
       align-self: stretch;
-      margin-top: 0.4rem;
-      margin-bottom: 0.4rem;
+      margin: 0.4em 0 0.4em 1.2em;
       background-color: rgba(255, 255, 255, 0.25);
-      margin-left: 1.2rem;
     }
-    @media (max-width: 700px) {
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5em;
+      margin-left: 1.2em;
+      min-width: 0;
+    }
+    .nav-link {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.4em;
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: white;
+    }
+    .social-icons {
+      display: flex;
+      align-items: center;
+      gap: 1.2em;
+      margin-left: auto;
+    }
+    .social-icons a {
+      display: flex;
+    }
+    .icon {
+      height: 3.1em;
+      width: auto;
+      display: block;
+    }
       .card-grid {
         flex-wrap: wrap;
       }
@@ -191,15 +172,6 @@
       margin-top: 0.5rem;
     }
     @media (max-width: 600px) {
-      .header-divider {
-        margin-left: 0.6rem;
-        margin-top: 0.15rem;
-        margin-bottom: 0.15rem;
-      }
-      .main-nav {
-        margin-left: 0.6rem;
-        gap: 0.5rem;
-      }
       .game-card {
         width: 130px;
       }
