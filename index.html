@@ -209,6 +209,15 @@
       }
     }
 
+    /* ---------- Menetrend ---------- */
+      .schedule-image {
+        display: block;
+        width: min(95%, 1400px);
+        height: auto;
+        margin: 2rem auto 0 auto;
+        border-radius: 10px;
+      }
+
     /* ---------- Oldalváltás ---------- */
     .page {
       display: none;
@@ -351,8 +360,9 @@
 </section>
 
 <section id="menetrend" class="page">
+  <img src="images/havitartalom.png" class="schedule-image" alt="Menetrend">
 </section>
-
+  
 <script>
   function showPage() {
     const wanted = location.hash.slice(1);
